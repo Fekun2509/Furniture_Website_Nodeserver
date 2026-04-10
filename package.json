@@ -1,0 +1,35 @@
+{
+    "name": "website",
+    "version": "1.0.0",
+    "description": "backend nodejs WebsiteCS2",
+    "main": "server.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "nodemon --exec babel-node src/server.js"
+    },
+    "keywords": [
+        "fullstack",
+        "nodejs",
+        "express",
+        "WebsiteNoithat"
+    ],
+    "author": "Leo Hoang",
+    "license": "ISC",
+    "dependencies": {
+        "bcrypt": "^6.0.0",
+        "bcryptjs": "^3.0.3",
+        "body-parser": "^1.20.4",
+        "dotenv": "^8.6.0",
+        "ejs": "^3.1.10",
+        "express": "^4.22.1",
+        "mysql2": "^2.3.3",
+        "sequelize": "^6.37.8"
+    },
+    "devDependencies": {
+        "@babel/core": "^7.29.0",
+        "@babel/node": "^7.29.0",
+        "@babel/preset-env": "^7.29.2",
+        "nodemon": "^3.1.14",
+        "sequelize-cli": "^6.6.5"
+    }
+}
