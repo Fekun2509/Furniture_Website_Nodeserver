@@ -38,22 +38,20 @@ module.exports = (sequelize, DataTypes) => {
         },
         material: DataTypes.STRING,
         style: DataTypes.STRING,
-        size: DataTypes.STRING,
         weight: {
             type: DataTypes.DECIMAL(6, 2),
             allowNull: false,
-            defaultValue: 0
+            defaultValue: null
         },
         color: DataTypes.STRING,
         stock_qty: DataTypes.INTEGER,
         image: DataTypes.TEXT,
-        review: DataTypes.STRING,
 
     }, {
         sequelize,
         modelName: 'ProductP',
         tableName: 'product_p',
-        timestamps: true
+        timestamps: false
     });
     return ProductP;
 };

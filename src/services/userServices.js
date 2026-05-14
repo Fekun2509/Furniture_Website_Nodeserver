@@ -1,6 +1,19 @@
+import { raw } from "body-parser";
 import db from "../models/index"
 import bcrypt from "bcryptjs";
+const salt = bcrypt.genSaltSync(10);
 
+
+let hashUserPassword = (password) => {
+    return new Promise(async (resolve, reject) => {
+        try {
+            const hashPassword = await bcrypt.hashSync(password, salt);
+            resolve(hashPassword)
+        } catch (e) {
+            reject(e)
+        }
+    })
+}
 
 let handleUserLogin = (email, password) => {
     return new Promise(async (resolve, reject) => {
@@ -12,7 +25,7 @@ let handleUserLogin = (email, password) => {
 
                 let user = await db.User.findOne({
                     where: { email: email },
-                    attributes: ['email', 'role', 'password'],
+                    attributes: ['email', 'role', 'password', 'fullName'],
                     raw: true
                 });
                 if (user) {
@@ -93,7 +106,116 @@ let getAllUsers = (userId) => {
     })
 }
 
+let createNewUser = (data) => {
+    return new Promise(async (resolve, reject) => {
+        try {
+
+            let check = await checkUserEmail(data.email);
+            if (check === true) {
+                resolve({
+                    errCode: 1,
+                    message: 'Your email is already in use'
+                })
+            } else {
+                let hashPasswordfromBcrypt = await hashUserPassword(data.password);
+                await db.User.create({
+                    email: data.email,
+                    password: hashPasswordfromBcrypt,
+                    fullname: data.fullname,
+                    address: data.address,
+                    phone: data.phone,
+                    gender: data.gender,
+                    role: data.role
+                })
+
+            }
+
+
+
+            resolve({
+                errCode: 0,
+                message: 'Ok'
+            })
+        } catch (e) {
+            reject(e)
+        }
+    })
+}
+
+
+let deleteUser = (userId) => {
+    return new Promise(async (resolve, reject) => {
+        let user = await db.User.findOne({
+            where: { id: userId }
+        })
+        if (!user) {
+            resolve({
+                errCode: 2,
+                errMessage: 'User is not exist'
+            })
+        }
+
+        await db.User.destroy({
+            where: { id: userId }
+        })
+
+        resolve({
+            errCode: 0,
+            message: 'User is deleted!'
+        })
+    })
+}
+
+let updateUserData = (data) => {
+    return new Promise(async (resolve, reject) => {
+        try {
+            if (!data.id) {
+                resolve({
+                    errCode: 2,
+                    errMessage: 'Missing required parameter'
+                })
+            }
+            let user = await db.User.findOne({
+                where: { id: data.id },
+                raw: false
+            })
+            if (user) {
+                // await db.User.save({
+                //     fullname: data.fullname,
+                //     address: data.address,
+                //     phone: data.phone,
+                //     gender: data.gender,
+                //     role: data.role
+                // })
+                user.fullname = data.fullname;
+                user.address = data.address;
+                user.phone = data.phone;
+                user.gender = data.gender;
+                user.role = data.role;
+
+                await user.save();
+
+                resolve({
+                    errCode: 0,
+                    message: 'Update user success!'
+                });
+            } else {
+                resolve({
+                    errCode: 1,
+                    errMessage: 'User is not found'
+                });
+            }
+        } catch (e) {
+            reject(e)
+        }
+    })
+}
+
+
 module.exports = {
     handleUserLogin: handleUserLogin,
-    getAllUsers: getAllUsers
+    getAllUsers: getAllUsers,
+    createNewUser: createNewUser,
+    deleteUser: deleteUser,
+    updateUserData: updateUserData,
 }
