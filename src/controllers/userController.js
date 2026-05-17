@@ -67,11 +67,46 @@ let handleDeleteUser = async (req, res) => {
 
 
 
+let handleGoogleLogin = async (req, res) => {
+    const { accessToken } = req.body;
+    if (!accessToken) {
+        return res.status(400).json({ errCode: 1, message: 'Missing accessToken' });
+    }
+    try {
+        let result = await userServices.handleGoogleLogin(accessToken);
+        return res.status(200).json({
+            errCode: result.errCode,
+            message: result.errMessage,
+            user: result.user || {},
+        });
+    } catch (e) {
+        return res.status(500).json({ errCode: -1, message: 'Server error' });
+    }
+};
+
+let handleFacebookLogin = async (req, res) => {
+    const { accessToken, userId } = req.body;
+    if (!accessToken || !userId) {
+        return res.status(400).json({ errCode: 1, message: 'Missing accessToken or userId' });
+    }
+    try {
+        let result = await userServices.handleFacebookLogin(accessToken, userId);
+        return res.status(200).json({
+            errCode: result.errCode,
+            message: result.errMessage,
+            user: result.user || {},
+        });
+    } catch (e) {
+        return res.status(500).json({ errCode: -1, message: 'Server error' });
+    }
+};
+
 module.exports = {
     handleLogin: handleLogin,
     handleGetAllUsers: handleGetAllUsers,
     handleCreateNewUser: handleCreateNewUser,
     handleEditUser: handleEditUser,
     handleDeleteUser: handleDeleteUser,
-
+    handleGoogleLogin: handleGoogleLogin,
+    handleFacebookLogin: handleFacebookLogin,
 }

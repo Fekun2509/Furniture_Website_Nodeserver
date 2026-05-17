@@ -49,9 +49,20 @@ let handleGetAllProducts = async (req, res) => {
     })
 }
 
+let handleEditProduct = async (req, res) => {
+    let message = await productServices.editProduct(req.body);
+    return res.status(200).json(message);
+}
+
+let handleDeleteProduct = async (req, res) => {
+    let message = await productServices.deleteProduct(req.query.id);
+    return res.status(200).json(message);
+}
+
 module.exports = {
     handleGetAllCategories: handleGetAllCategories,
     handleCreateNewProduct: handleCreateNewProduct,
-    handleGetAllProducts: handleGetAllProducts
-
+    handleGetAllProducts: handleGetAllProducts,
+    handleEditProduct: handleEditProduct,
+    handleDeleteProduct: handleDeleteProduct,
 }

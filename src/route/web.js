@@ -19,6 +19,8 @@ let initWebRoutes = (app) => {
 
 
     router.post('/api/login', userController.handleLogin)
+    router.post('/api/auth/google', userController.handleGoogleLogin)
+    router.post('/api/auth/facebook', userController.handleFacebookLogin)
     router.get('/api/get-all-users', userController.handleGetAllUsers)
     router.post('/api/create-new-user', userController.handleCreateNewUser)
     router.put('/api/edit-user', userController.handleEditUser)
@@ -40,6 +42,8 @@ let initWebRoutes = (app) => {
     });
 
     router.get('/api/get-all-products', productController.handleGetAllProducts)
+    router.put('/api/edit-product', productController.handleEditProduct)
+    router.delete('/api/delete-product', productController.handleDeleteProduct)
 
     return app.use("/", router);
 }
