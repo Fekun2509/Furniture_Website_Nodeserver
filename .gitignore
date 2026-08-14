@@ -3,5 +3,3 @@
 /.idea
 .idea/
 .env
-.env.production
-/build
